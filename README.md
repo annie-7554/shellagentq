@@ -56,7 +56,7 @@ $ saq agent "find all security issues in this project"
 ### 1. Install
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/shellagentq.git
+git clone https://github.com/annie-7554/shellagentq.git
 cd shellagentq
 python3.11 -m venv .venv
 source .venv/bin/activate

@@ -239,6 +239,36 @@ def agent(
 
 
 # ------------------------------------------------------------------ #
+# Evaluate command                                                     #
+# ------------------------------------------------------------------ #
+
+@app.command()
+def evaluate(
+    path: str = typer.Argument(..., help="Local path to the applicant's repository"),
+    type: Optional[str] = typer.Option(
+        None, "--type", "-t",
+        help="Assignment type: react or laravel (auto-detected if omitted)",
+    ),
+):
+    """
+    Evaluate a React or Laravel applicant assignment against the official rubric.
+
+    Scores the submission on Code Quality, Functionality, UI/UX, Validation,
+    Error Handling, and Git Usage (0-10 each), then saves an evaluation_report.md
+    inside the repository directory.
+
+    Examples:
+      [cyan]saq evaluate /path/to/repo[/]
+      [cyan]saq evaluate /path/to/repo --type react[/]
+      [cyan]saq evaluate /path/to/repo --type laravel[/]
+    """
+    from .features.evaluator import evaluate_submission
+
+    cfg = _get_config()
+    evaluate_submission(cfg, Path(path).expanduser().resolve(), submission_type=type)
+
+
+# ------------------------------------------------------------------ #
 # Skill sub-commands                                                   #
 # ------------------------------------------------------------------ #
 
